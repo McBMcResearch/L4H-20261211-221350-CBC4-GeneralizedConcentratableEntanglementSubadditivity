@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221350-CBC4-GeneralizedConcentratableEntanglementSubadditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite number $n$ of qubits, every normalized pure state $|\\psi\\rangle$ of those qubits, every real $K>1$, and every pair of disjoint nonempty subsystems $s,t\\subseteq S$, prove or disprove\n$$\n\\mathcal C_\\psi^{(K)}(s\\cup t)\\le \\mathcal C_\\psi^{(K)}(s)+\\mathcal C_\\psi^{(K)}(t).\n$$",
+          "title": "Subadditivity of generalized concentratable entanglement",
+          "value": "The conjecture bounds the generalized concentratable entanglement of a disjoint union by the sum of the entanglement values of its two subsystems in the same pure state."
+        },
+        "zh": {
+          "statement": "对任意有限个量子比特、其上的任意归一化纯态 $|\\psi\\rangle$、任意实数 $K>1$，以及任意一对互不相交的非空子系统 $s,t\\subseteq S$，证明或否证下列不等式。\n$$\n\\mathcal C_\\psi^{(K)}(s\\cup t)\\le \\mathcal C_\\psi^{(K)}(s)+\\mathcal C_\\psi^{(K)}(t).\n$$",
+          "title": "广义可集中纠缠的次可加性",
+          "value": "该猜想以同一纯态中两个互不相交子系统各自的广义可集中纠缠之和，为其并集的广义可集中纠缠给出上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiaoyu Liu",
+          "Johannes Knörzer",
+          "Zherui Jerry Wang",
+          "Jordi Tura"
+        ],
+        "locator": "Page four, Properties of GCE, item two of Conjecture Six. Definition One and Equation One appear on page one.",
+        "path": "README.md",
+        "prior_credit": "Liu, Knörzer, Wang and Tura pose the conjecture in their 2024 preprint. They credit Beckey, Gigena, Coles and Cerezo with the case where the parameter equals two. Averaging the Tsallis entropy subadditivity inequality credited to Audenaert in Appendix B gives the general case. The fixed TrureTuring problem dossier also credits Luo, Guo, Meng and Bai with a later proof.",
+        "revision": "b827891da02ac24fde90b487fa2d644e84285ac4",
+        "sha256": "d36a53e7b05844af796622954f4d37c8d22a8e553923e16ea389624bd9fb7322"
+      },
+      "state": "preparing",
+      "target_digest": "6d3aa6d49fec7326832ed91dfdd14c24490efb1949d202a88e9001896fc4e447"
+    }
+  }
 }
