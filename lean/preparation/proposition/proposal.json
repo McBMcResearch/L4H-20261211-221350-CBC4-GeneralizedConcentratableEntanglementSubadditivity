@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite number $n$ of qubits, every normalized pure state $|\\psi\\rangle$ of those qubits,",
+      "id": "normalized-qubit-state",
+      "lean_fragment": "∀ (n : ℕ) (ψ : (Fin n → Fin 2) → ℂ), (∑ w, ‖ψ w‖ ^ 2) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every real $K>1$, and every pair of disjoint nonempty subsystems",
+      "id": "real-parameter",
+      "lean_fragment": "∀ (K : ℝ), 1 < K →\n      let powerTrace (α : Finset (Fin n)) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\alpha\\subseteq S$, let $\\rho_\\alpha$ be the reduced density matrix obtained from $|\\psi\\rangle\\langle\\psi|$ by taking the partial trace over $S\\setminus\\alpha$.",
+      "id": "reduced-density-matrix",
+      "lean_fragment": "let join (x : (↥α → Fin 2))\n              (z : ({i : Fin n // i ∉ α} → Fin 2)) : Fin n → Fin 2 :=\n            (Equiv.piEquivPiSubtypeProd (· ∈ α) (fun _ => Fin 2)).symm (x, z)\n          let ρ : Matrix (↥α → Fin 2) (↥α → Fin 2) ℂ :=\n            fun x y => ∑ z : ({i : Fin n // i ∉ α} → Fin 2),\n              ψ (join x z) * star (ψ (join y z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the term for the empty subset is $\\operatorname{Tr}(\\rho_\\varnothing^K)=1$.",
+      "id": "empty-subset-trace",
+      "lean_fragment": "let powerTrace (α : Finset (Fin n)) : ℝ :=\n        if α = ∅ then 1\n        else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix power $\\rho_\\alpha^K$ is defined spectrally",
+      "id": "spectral-power-trace",
+      "lean_fragment": "ψ (join x z) * star (ψ (join y z))\n          (Matrix.trace (ρ ^ K)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonempty subsystem $u\\subseteq S$, define\n$$\n\\mathcal C_\\psi^{(K)}(u)\n=\\frac{1}{K-1}\\left(1-\\frac{1}{2^{|u|}}\\sum_{\\alpha\\subseteq u}\\operatorname{Tr}(\\rho_\\alpha^K)\\right).\n$$",
+      "id": "powerset-average",
+      "lean_fragment": "let gce (s : Finset (Fin n)) : ℝ :=\n        (1 - (1 / 2 ^ s.card) * ∑ α ∈ s.powerset, powerTrace α) / (K - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every pair of disjoint nonempty subsystems $s,t\\subseteq S$",
+      "id": "disjoint-nonempty-subsystems",
+      "lean_fragment": "∀ s t : Finset (Fin n), s.Nonempty → t.Nonempty → Disjoint s t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal C_\\psi^{(K)}(s\\cup t)\\le \\mathcal C_\\psi^{(K)}(s)+\\mathcal C_\\psi^{(K)}(t).",
+      "id": "subadditivity-conclusion",
+      "lean_fragment": "gce (s ∪ t) ≤ gce s + gce t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d38db46ead6942555800df979d0156cc43450876",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition expresses item 2 of Conjecture 6 for all finite qubit systems and all real parameters greater than one. It includes the prescribed empty-subset term in every power-set average.",
+      "credit": "Xiaoyu Liu, Johannes Knörzer, Zherui Jerry Wang and Jordi Tura posed the inequality in arXiv 2406.18517, version one. They credit Beckey, Gigena, Coles and Cerezo with the case where the parameter equals two and cite Audenaert for quantum Tsallis entropy subadditivity. Yu Luo, Zhihua Guo, Fanxu Meng and Chen-Ming Bai prove the full bound in Proposition 4 of arXiv 2511.09415, version two, with the second parameter equal to one and the first greater than one.",
+      "motivation": "The bound relates the entanglement of a union of two disjoint subsystems to entanglement measured on each subsystem in the same pure state.",
+      "statement": "For every finite number $n$ of qubits, every normalized pure state $|\\psi\\rangle$ of those qubits, every real $K>1$, and every pair of disjoint nonempty subsystems $s,t\\subseteq S$, prove or disprove\n$$\n\\mathcal C_\\psi^{(K)}(s\\cup t)\\le \\mathcal C_\\psi^{(K)}(s)+\\mathcal C_\\psi^{(K)}(t).\n$$",
+      "title": "Subadditivity of generalized concentratable entanglement"
+    },
+    "zh": {
+      "contribution": "登记猜想 6 第二项的完整范围，覆盖任意有限量子比特系统和所有大于一的实参数。幂集平均包含定义 1 指定的空集项。",
+      "credit": "Xiaoyu Liu、Johannes Knörzer、Zherui Jerry Wang 与 Jordi Tura 在预印本 2406.18517 第一版提出该不等式。原文将参数二的情形归功于 Beckey、Gigena、Coles 与 Cerezo，并援引 Audenaert 的量子 Tsallis 熵次可加性。Yu Luo、Zhihua Guo、Fanxu Meng 与 Chen-Ming Bai 在预印本 2511.09415 第二版命题 4 证明完整结论。将第一参数取为大于一的 K，第二参数取一，即得冻结命题。",
+      "motivation": "这个上界把同一纯态中两个互不相交子系统各自的纠缠与它们并集的纠缠联系起来。",
+      "statement": "对任意有限个量子比特、其上的任意归一化纯态 $|\\psi\\rangle$、任意实数 $K>1$，以及任意一对互不相交的非空子系统 $s,t\\subseteq S$，证明或否证下列不等式。\n$$\n\\mathcal C_\\psi^{(K)}(s\\cup t)\\le \\mathcal C_\\psi^{(K)}(s)+\\mathcal C_\\psi^{(K)}(t).\n$$",
+      "title": "广义可集中纠缠的次可加性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221350-CBC4-GeneralizedConcentratableEntanglementSubadditivity",
+  "review_scope": {
+    "boundary_cases": "n 为零或一时没有合格的子系统对。空内部子集保留迹一并贡献零 Tsallis 熵。零特征值允许出现，K 等于一在定义域外。并集可以等于全系统也可以是真子集。",
+    "correspondence": {
+      "conclusion": "冻结 README 的中英题面逐字匹配同版管理回读。Lean 用同一个 gce 比较并集值与两个子系统的值之和。Luo 等命题 4 式（26）在第一参数为 K 大于一、第二参数为一时给出同一小于等于关系。",
+      "correspondence": "论文的量子比特按一至 n 编号，Lean 以 Fin n 重编号。全振幅表对应张量积纯态，s′ 对应 t。计算基上的补指标求和给出偏迹，Finset.powerset 与 card 给出所有子集及其等权平均。管理稿中的 Lean 字段与冻结文件逐字节一致。",
+      "definitions": "第 1 页式 1 的所有约化态均来自同一个纯态。约化矩阵以计算基取补系统偏迹，谱幂取实数迹，幂集含空集并用子集总数归一化。",
+      "hypotheses": "对自然数规模、归一化纯态、任意实数 K 大于一及任意一对互不相交非空子系统量化。原文第 4 页说明该实参数范围，互斥条件见第二项原句。",
+      "reviewer": "site-review-GBOXpas_2_I_rXemadoAv3SoyzmNgPRGw3tDDug8kkc",
+      "scope": "原版第 1 页规定非空测量对象，第 4 页第二项覆盖任意互斥子系统对及任意实数 K 大于一，并集可为全系统或真子集。Luo 等第 7 页明确覆盖整个 K 大于一的 Tsallis 族。包含单调性对应原版猜想 6 第一项。",
+      "source_statement": "Liu、Knörzer、Wang 与 Tura 在 arXiv:2406.18517v1 第 4 页 Properties of GCE 的猜想 6 第二项写道 “2. Subadditivity: C^{(K)}_{|ψ⟩}(s ∪ s′) ⩽ C^{(K)}_{|ψ⟩}(s) + C^{(K)}_{|ψ⟩}(s′) for s ∩ s′ = ∅.” 同页明确 K 为大于一的实数，第 1 页定义 1 及式（1）、（2）规定 GCE 和空子集项。"
+    },
+    "dependencies": "Liu 等第 1 页定义 1 及式（1）、（2）给出测量值，第 20 页附录 B.2.a 式（B13）引 Audenaert 的量子 Tsallis 熵次可加性。Luo 等 arXiv:2511.09415v2 第 2–3 页式（6）、（9）及第 6–7 页命题 4、式（26）、（27）提供完整书面证明的定义、声明和推导。",
+    "domains": "纯态以计算基振幅平方模之和归一化。实参数严格大于一，幂集求和允许空子集，外部测量系统非空。revision 4 两语的解码原串与原发布请求相同。复核同版 KaTeX 0.19.1 记录，英文十五项、中文十四项的公式原串和显示模式逐项匹配，警告均为空。",
+    "nonvacuity": "n 等于二、归一化计算基积态、两不同单点和 K 等于二给出满足所有前提的等号实例。更换为 Bell 态给出严格不等式实例，合法 K 亦可取非整数。",
+    "preparer": "site-publication-d38db46ead6942555800df979d0156cc43450876",
+    "reviewer": "site-review-GBOXpas_2_I_rXemadoAv3SoyzmNgPRGw3tDDug8kkc",
+    "source_sha256": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e",
+    "target_digest": "6d3aa6d49fec7326832ed91dfdd14c24490efb1949d202a88e9001896fc4e447"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaoyu Liu",
+      "Johannes Knörzer",
+      "Zherui Jerry Wang",
+      "Jordi Tura"
+    ],
+    "locator": "Page four, Properties of GCE, item two of Conjecture Six. Definition One and Equation One appear on page one.",
+    "path": "README.md",
+    "prior_credit": "Liu, Knörzer, Wang and Tura pose the conjecture in their 2024 preprint. They credit Beckey, Gigena, Coles and Cerezo with the case where the parameter equals two. Averaging the Tsallis entropy subadditivity inequality credited to Audenaert in Appendix B gives the general case. The fixed TrureTuring problem dossier also credits Luo, Guo, Meng and Bai with a later proof.",
+    "revision": "d38db46ead6942555800df979d0156cc43450876",
+    "sha256": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e"
+  },
+  "source_digest": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e",
+  "sources": {
+    "README.md": {
+      "sha256": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped MatrixOrder ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ψ : (Fin n → Fin 2) → ℂ), (∑ w, ‖ψ w‖ ^ 2) = 1 →\n    ∀ (K : ℝ), 1 < K →\n      let powerTrace (α : Finset (Fin n)) : ℝ :=\n        if α = ∅ then 1\n        else\n          let join (x : (↥α → Fin 2))\n              (z : ({i : Fin n // i ∉ α} → Fin 2)) : Fin n → Fin 2 :=\n            (Equiv.piEquivPiSubtypeProd (· ∈ α) (fun _ => Fin 2)).symm (x, z)\n          let ρ : Matrix (↥α → Fin 2) (↥α → Fin 2) ℂ :=\n            fun x y => ∑ z : ({i : Fin n // i ∉ α} → Fin 2),\n              ψ (join x z) * star (ψ (join y z))\n          (Matrix.trace (ρ ^ K)).re\n      let gce (s : Finset (Fin n)) : ℝ :=\n        (1 - (1 / 2 ^ s.card) * ∑ α ∈ s.powerset, powerTrace α) / (K - 1)\n      ∀ s t : Finset (Fin n), s.Nonempty → t.Nonempty → Disjoint s t →\n        gce (s ∪ t) ≤ gce s + gce t\n",
+    "state": "preparing",
+    "target_digest": "6d3aa6d49fec7326832ed91dfdd14c24490efb1949d202a88e9001896fc4e447"
+  },
+  "target_id": "proposition"
+}

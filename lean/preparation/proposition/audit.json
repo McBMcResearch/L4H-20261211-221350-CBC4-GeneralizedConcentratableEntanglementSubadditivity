@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为零或一时无法选出两个互不相交的非空子系统，原命题在这些维数中的蕴含条件没有实例。",
+      "clause": "normalized-qubit-state",
+      "conclusion": "同一纯态用来构造并集和两个子系统的三组约化态，保持了原不等式要求的共同输入。",
+      "definitions": "Fin n 与原文的一起始标号相差重编号。Fin n → Fin 2 枚举计算基，复振幅表是原文张量积中的态向量。",
+      "dependencies": "原文第 1 页定义 1 采用 n 量子比特纯态。振幅范数与归一化由有限维复内积空间给出。",
+      "hypotheses": "全部计算基振幅的模平方和为一，正是纯态向量归一化条件，因而外积有迹一。",
+      "nonvacuity": "n 等于二时取计算基积态和两个单量子比特子系统，归一化和系统条件同时可满足。",
+      "quantifiers": "对任意 n 及每个复振幅表量化，覆盖该组 n 个量子比特的全部归一化纯态。",
+      "scope_and_credit": "Liu、Knörzer、Wang、Tura 的 arXiv v1 定义及第 4 页猜想沿用有限量子比特纯态的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K 等于一只在原文讨论极限时出现。K 等于二自然落在定义域内。",
+      "clause": "real-parameter",
+      "conclusion": "同一不等式须对全部允许的实参数成立，公式的方向与 K−1 的正号一致。",
+      "definitions": "K 同时是约化态谱幂的指数和式 1 分母中的参数，Lean 用一个实数绑定两处。",
+      "dependencies": "原文第 1 页式 1、式 2 与第 4 页猜想 6.2 的说明都提供实数参数范围。",
+      "hypotheses": "条件 K 严格大于一，保证 K−1 为正且非零，也让谱函数在零特征值处取零。",
+      "nonvacuity": "K 等于二分之三是合法非整数参数，说明目标还覆盖置换测试整数指数以外的实数范围。",
+      "quantifiers": "遍历每个实数 K，容纳整数、非整数有理数及无理数，且 K 在三个纠缠值里统一。",
+      "scope_and_credit": "Luo 等命题 4 的范围含所有第一参数大于一、第二参数为一的取值，第 7 页明确覆盖整个 Tsallis 族。Liu 等在原文将参数二的特例归功于 Beckey 等。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α 等于全系统时，空补集仅有一条赋值，偏迹保留全态外积。空 α 的迹由另一个分支处理。",
+      "clause": "reduced-density-matrix",
+      "conclusion": "得到的矩阵元就是原文 ρ_α 的矩阵元，供下一步计算谱幂迹。",
+      "definitions": "join 把互补标号的赋值合成全系统赋值。同一个补系统索引 z 出现在外积的左、右参数中，实现偏迹。",
+      "dependencies": "原文定义 1 指定从全系统外积取约化密度矩阵。互补子类型与依赖函数的等价实现了计算基重排。",
+      "hypotheses": "振幅来自同一归一化纯态。系数乘其共轭的 Gram 形式给出半正定矩阵，对角线和为一。",
+      "nonvacuity": "二量子比特态取其中一个标号时，实例给出二阶矩阵，并对被消去比特的两个计算基取和。",
+      "quantifiers": "对系统子集 α 及其任意两条计算基字符串 x、y 定义约化矩阵，求和遍历补系统的所有基字符串。",
+      "scope_and_credit": "矩阵元展开是 Liu 等人定义 1 中偏迹的坐标表达，适用于任意 α 和同一个全系统纯态。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单量子比特子系统的幂集有空集和单点集两项。空边缘的 Tsallis 次可加性是等式。",
+      "clause": "empty-subset-trace",
+      "conclusion": "幂集平均保留空集的迹一项，其对应的 Tsallis 熵为零，恰合原式约定。",
+      "definitions": "空系统的约化态是迹为一的一维矩阵，谱幂的迹也为一，Lean 分支直接给出此值。",
+      "dependencies": "Liu 等第 1 页式（1）指定空子集的谱幂迹为一。Luo 等第 3 页定义 2 指定同一项的熵为零，两约定通过第 2 页式（6）对应。",
+      "hypotheses": "用到全态归一化及实数 K 大于一。测量子系统为非空时，它的幂集仍然包含空集。",
+      "nonvacuity": "每个非空子系统都实际取到空集项，漏掉它会把归一化平均改变正的量。",
+      "quantifiers": "对幂集求和中的每个 α 判定是否为空，所有非空测量系统都含这一项。",
+      "scope_and_credit": "空集出现于 Liu 等人定义 1 的求和索引，猜想应用于该定义给出的非空测量系统。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "纯态或退化边缘可以有零特征值，谱幂给零贡献。空系统的特例由显式分支计入。",
+      "clause": "spectral-power-trace",
+      "conclusion": "powerTrace 得到实数形式的原文 Tr(ρ_α^K)，供三个子系统的平均共用。",
+      "definitions": "ρ 是有限维复矩阵，K 是实数。按作用域中的实指数矩阵幂解释，迹是各非负特征值的 K 次幂之和。",
+      "dependencies": "依赖有限维半正定矩阵的谱函数演算以及原文式 1 和式 2 中相同的迹项。Lean 片段按源码静态核对。",
+      "hypotheses": "约化矩阵半正定，谱实且非负。指数大于一使零特征值有定义，取迹的实部保留数学值。",
+      "nonvacuity": "二量子比特 Bell 态的一比特约化谱为两个二分之一，谱幂迹为二的 1−K 次幂。",
+      "quantifiers": "对每一个非空约化系统和同一个实指数 K 取矩阵谱幂，然后对全部对角元求和。",
+      "scope_and_credit": "原文式 1 使用任意实参数的约化态谱幂迹。取实部是与该有限维实数值相对应的 Lean 表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单量子比特系统权重为二分之一，空集仍占一项。Lean 局部定义可以在空系统求值，目标仅使用非空系统。",
+      "clause": "powerset-average",
+      "conclusion": "这个值就是式 1 的 GCE。分配 1/(K−1) 后也得到式 2 中 Tsallis 熵的等权算术平均。",
+      "definitions": "u 的幂集有 2^|u| 个成员。逐项取迹再除以该个数给出均值，从一减掉该均值再除以 K−1。",
+      "dependencies": "依赖有限幂集的基数公式、偏迹定义和空集迹一的规定，对应原文第 1 页式 1、式 2。",
+      "hypotheses": "幂集基数始终为正，且 K 大于一。原文实际测量的 u 非空，结论中的并集也因此非空。",
+      "nonvacuity": "归一化积态各约化态的谱幂迹为一，平均给零 GCE。Bell 态单比特边缘给出正 GCE。",
+      "quantifiers": "定义沿同一个纯态和 K 对任意待测子系统 u 应用，内部总和跨越 u 的所有子集。",
+      "scope_and_credit": "Liu 等式（1）直接平均谱幂迹，Luo 等式（9）平均相应熵值。第二参数取一并分配常数后，两式都给出冻结目标中的幂集等权平均。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 s∪t 等于全系统，也允许舍去其它量子比特。n 小于二时没有满足假设的子系统对。",
+      "clause": "disjoint-nonempty-subsystems",
+      "conclusion": "s、t 与 s∪t 都处于原文 GCE 的定义域，结论可同时评估三个位置。",
+      "definitions": "Finset (Fin n) 表示全系统标号的子集，Disjoint 表示交集为空。Lean 的 t 对应原文 s′。",
+      "dependencies": "互不相交还保证两个子系统的幂集之积通过取并与并集幂集一一对应，这用于全范围书面推导。",
+      "hypotheses": "两边分别非空来自定义 1。互不相交对应第 4 页猜想第二项的条件 s ∩ s′ = ∅。",
+      "nonvacuity": "n 等于二可取两个不同单点。n 等于三时同样选择两个单点可得并集为真子集的实例。",
+      "quantifiers": "在给定的 n 量子比特系统中，对任意两个有限子集 s、t 一起量化。",
+      "scope_and_credit": "Liu 等猜想 6 第二项的互斥假设对应 Luo 等命题 4 式（26）下方的条件。外部测量系统非空的范围依 Liu 等第 1 页定义 1 固定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全局积态取到等号。若一个求和索引为空，边缘处的 Tsallis 不等式也是等号，平均时保留该项。",
+      "clause": "subadditivity-conclusion",
+      "conclusion": "比较方向是并集值小于等于分项之和，允许等号。原文的提问可以由证明该命题或否证该命题回答。",
+      "definitions": "左项在同一纯态的并集上取 GCE。右项是该纯态中两个子系统各自的 GCE 之和。",
+      "dependencies": "Luo 等命题 4 以式（27）的幂集配对将联合边缘逐项应用熵次可加性，结论化简为式（26）。Liu 等附录 B 式（B13）给出同一 Tsallis 熵不等式。",
+      "hypotheses": "在两系统非空且互斥的前提下适用，允许并集为全系统或真子系统。",
+      "nonvacuity": "二量子比特 Bell 态取两个单点时，单点 GCE 为同一个正值，并集 GCE 也等于该值，给出严格不等式。",
+      "quantifiers": "每个合格纯态、实参数和子系统对都必须满足同一个并集上界，聚合于固定的全称命题。",
+      "scope_and_credit": "Liu、Knörzer、Wang 与 Tura 在 v1 提出猜想 6 第二项。Luo、Guo、Meng 与 Bai 的 v2 命题 4 证明其完整肯定方向，revision 4 管理回读已保存此引文为 written-proof。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28361270804ee3599b84f28a427251652151425f7c66b775a5fedb0a8d59bb95",
+  "repository": "lean4human/L4H-20261211-221350-CBC4-GeneralizedConcentratableEntanglementSubadditivity",
+  "reviewer_operation": "site-review-GBOXpas_2_I_rXemadoAv3SoyzmNgPRGw3tDDug8kkc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已复读固定 arXiv:2406.18517v1。第 4 页猜想 6 第二项及参数范围与第 1 页定义 1、式（1）、（2），共同给出有限量子比特归一化纯态、实数 K 大于一、任意互斥非空子系统、同一纯态各边缘的谱幂迹、空子集迹一和幂集等权平均。冻结 README 的双语题面与 Lean 命题逐项对应。第 20 页式（B13）引 Audenaert 的熵次可加性用于三量子比特的 q(110) 推导。原版第 4 页以猜想提出完整范围，第 5 页仍征求严格证明，故保留 conjecture、open-question 及原始引文的 original-conjecture 和 origin。固定 arXiv:2511.09415v2 第 2–3 页式（6）、（9）在 β=1、α=K>1 时，将任意测量子系统 u 的值写成对 χ⊆u 的 (1−Tr(ρ_χ^K))/(K−1) 的等权平均。分配常数并用幂集基数 2^|u| 即得冻结 gce，空集约定的熵零等价于冻结定义的谱幂迹一。将局部维数取二、s′ 取 t，命题 4 式（26）直接给出目标的肯定方向。其证明在式（27）中利用 (A,B)↦A∪B 将两幂集的笛卡尔积与并集幂集配对。对每对 A⊆s、B⊆t，把 Tsallis 次可加性施于 ρ_{A∪B} 及其边缘 ρ_A、ρ_B。空边缘给出等号。逐对求和后除以 2^{|s|+|t|}，每个边缘项的重复次数抵消另一幂集的归一化因子，得到三个冻结 GCE 值之间的同向不等式。第 7 页明确覆盖 α>1 的整个 Tsallis 族，指出肯定回答参考文献 28 期刊版的猜想 1.2。revision 4 管理详情 content.references[3] 已保存 written-proof，其双语定位均指到该证明并明确参数。Beckey 等的引文记录参数二的特例。Liu 等附录 B 式（B13）的引文提供逐项应用的熵不等式。当前固定材料尚无覆盖第二项的可引用 Lean 证明声明或正式验证回执。",
+  "source_digest": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e",
+  "target_id": "proposition"
+}
