@@ -34,8 +34,8 @@
         "locator": "Page four, Properties of GCE, item two of Conjecture Six. Definition One and Equation One appear on page one.",
         "path": "README.md",
         "prior_credit": "Liu, Knörzer, Wang and Tura pose the conjecture in their 2024 preprint. They credit Beckey, Gigena, Coles and Cerezo with the case where the parameter equals two. Averaging the Tsallis entropy subadditivity inequality credited to Audenaert in Appendix B gives the general case. The fixed TrureTuring problem dossier also credits Luo, Guo, Meng and Bai with a later proof.",
-        "revision": "b827891da02ac24fde90b487fa2d644e84285ac4",
-        "sha256": "d36a53e7b05844af796622954f4d37c8d22a8e553923e16ea389624bd9fb7322"
+        "revision": "d38db46ead6942555800df979d0156cc43450876",
+        "sha256": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e"
       },
       "state": "preparing",
       "target_digest": "6d3aa6d49fec7326832ed91dfdd14c24490efb1949d202a88e9001896fc4e447"
