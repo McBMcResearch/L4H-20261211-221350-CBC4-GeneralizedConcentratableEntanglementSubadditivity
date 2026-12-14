@@ -24,6 +24,30 @@
           "value": "该猜想以同一纯态中两个互不相交子系统各自的广义可集中纠缠之和，为其并集的广义可集中纠缠给出上界。"
         }
       },
+      "review": {
+        "boundary_cases": "n 为零或一时没有合格的子系统对。空内部子集保留迹一并贡献零 Tsallis 熵。零特征值允许出现，K 等于一在定义域外。并集可以等于全系统也可以是真子集。",
+        "correspondence": {
+          "conclusion": "冻结 README 的中英题面逐字匹配同版管理回读。Lean 用同一个 gce 比较并集值与两个子系统的值之和。Luo 等命题 4 式（26）在第一参数为 K 大于一、第二参数为一时给出同一小于等于关系。",
+          "correspondence": "论文的量子比特按一至 n 编号，Lean 以 Fin n 重编号。全振幅表对应张量积纯态，s′ 对应 t。计算基上的补指标求和给出偏迹，Finset.powerset 与 card 给出所有子集及其等权平均。管理稿中的 Lean 字段与冻结文件逐字节一致。",
+          "definitions": "第 1 页式 1 的所有约化态均来自同一个纯态。约化矩阵以计算基取补系统偏迹，谱幂取实数迹，幂集含空集并用子集总数归一化。",
+          "hypotheses": "对自然数规模、归一化纯态、任意实数 K 大于一及任意一对互不相交非空子系统量化。原文第 4 页说明该实参数范围，互斥条件见第二项原句。",
+          "reviewer": "site-review-GBOXpas_2_I_rXemadoAv3SoyzmNgPRGw3tDDug8kkc",
+          "scope": "原版第 1 页规定非空测量对象，第 4 页第二项覆盖任意互斥子系统对及任意实数 K 大于一，并集可为全系统或真子集。Luo 等第 7 页明确覆盖整个 K 大于一的 Tsallis 族。包含单调性对应原版猜想 6 第一项。",
+          "source_statement": "Liu、Knörzer、Wang 与 Tura 在 arXiv:2406.18517v1 第 4 页 Properties of GCE 的猜想 6 第二项写道 “2. Subadditivity: C^{(K)}_{|ψ⟩}(s ∪ s′) ⩽ C^{(K)}_{|ψ⟩}(s) + C^{(K)}_{|ψ⟩}(s′) for s ∩ s′ = ∅.” 同页明确 K 为大于一的实数，第 1 页定义 1 及式（1）、（2）规定 GCE 和空子集项。"
+        },
+        "dependencies": "Liu 等第 1 页定义 1 及式（1）、（2）给出测量值，第 20 页附录 B.2.a 式（B13）引 Audenaert 的量子 Tsallis 熵次可加性。Luo 等 arXiv:2511.09415v2 第 2–3 页式（6）、（9）及第 6–7 页命题 4、式（26）、（27）提供完整书面证明的定义、声明和推导。",
+        "domains": "纯态以计算基振幅平方模之和归一化。实参数严格大于一，幂集求和允许空子集，外部测量系统非空。revision 4 两语的解码原串与原发布请求相同。复核同版 KaTeX 0.19.1 记录，英文十五项、中文十四项的公式原串和显示模式逐项匹配，警告均为空。",
+        "evidence": {
+          "audit_sha256": "54faa8f6b356f41534b99aea8957a739ae607d08d2b5e8396b7e6d17b05a5e4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28361270804ee3599b84f28a427251652151425f7c66b775a5fedb0a8d59bb95"
+        },
+        "nonvacuity": "n 等于二、归一化计算基积态、两不同单点和 K 等于二给出满足所有前提的等号实例。更换为 Bell 态给出严格不等式实例，合法 K 亦可取非整数。",
+        "preparer": "site-publication-d38db46ead6942555800df979d0156cc43450876",
+        "reviewer": "site-review-GBOXpas_2_I_rXemadoAv3SoyzmNgPRGw3tDDug8kkc",
+        "source_sha256": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e",
+        "target_digest": "6d3aa6d49fec7326832ed91dfdd14c24490efb1949d202a88e9001896fc4e447"
+      },
       "source": {
         "authors": [
           "Xiaoyu Liu",
@@ -37,7 +61,7 @@
         "revision": "d38db46ead6942555800df979d0156cc43450876",
         "sha256": "413fc0daec8d167f3bd93c32c5ab42f60b967bbe1de376a9a041a08263296f5e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d3aa6d49fec7326832ed91dfdd14c24490efb1949d202a88e9001896fc4e447"
     }
   }
